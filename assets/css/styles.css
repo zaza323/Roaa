@@ -735,68 +735,55 @@ b,strong{ font-weight:700; }
 .sample__cta h3{ font-size:clamp(1.2rem,4.4vw,1.6rem); margin-block-end:.6rem; }
 .sample__cta p{ color:var(--muted); margin-block-end:1.4rem; font-size:1rem; }
 
-/* ---------- 14. دعوة لمشاركة الرأي ---------- */
-.invite{
-  position:relative;
-  max-width:640px; margin-inline:auto;
-  text-align:center;
-  padding:2.2rem 1.4rem 1.9rem;
-  border-radius:var(--r-xl);
-  background:linear-gradient(160deg,var(--cream),#F4EDE2);
-  border:1px solid var(--line);
-  box-shadow:var(--sh-1);
-  display:flex; flex-direction:column; align-items:center; gap:.9rem;
-  overflow:hidden;
-}
-.invite::before{
-  content:""; position:absolute; inset-block-start:0; inset-inline:0;
-  height:4px; background:linear-gradient(90deg,var(--gold),var(--sage),var(--teal));
-}
-.invite__mark{
-  font-family:var(--f-body); font-size:3.4rem; line-height:.5;
-  color:var(--gold-300); margin-block-start:.4rem;
-}
-.invite h3{ font-size:clamp(1.2rem,4.4vw,1.6rem); }
-.invite p{ color:var(--muted); font-size:.97rem; max-width:46ch; }
+/* ---------- 14. آراء القرّاء ---------- */
+.reviews{ display:grid; gap:1rem; align-items:stretch; }
+@media (min-width:800px){ .reviews{ grid-template-columns:1fr 1fr; gap:1.3rem; } }
 
-/* ---------- 14ب. خطوات الطلب ---------- */
-.steps{
-  display:grid; gap:1rem;
-  list-style:none; margin:0; padding:0;
-}
-@media (min-width:820px){ .steps{ grid-template-columns:repeat(3,1fr); gap:1.4rem; } }
-
-.step{
+.review{
   position:relative;
-  background:var(--paper);
   border:1px solid var(--line);
   border-radius:var(--r-lg);
-  padding:1.6rem 1.3rem 1.4rem;
-  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  background:var(--paper);
+  padding:1.5rem 1.3rem 1.2rem;
+  box-shadow:var(--sh-1);
+  display:flex; flex-direction:column; gap:.5rem;
+  overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
 }
-.step:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); border-color:#CFE7E4; }
-.step__num{
-  display:inline-flex; align-items:center; justify-content:center;
-  width:44px; height:44px; border-radius:14px;
-  background:var(--navy); color:#fff;
-  font-size:.95rem; font-weight:800;
-  font-variant-numeric:tabular-nums; unicode-bidi:plaintext;
-  margin-block-end:.9rem;
+.review::before{
+  content:""; position:absolute; inset-block:0; inset-inline-start:0;
+  width:3px; background:linear-gradient(var(--teal),var(--sage));
 }
-.step:nth-child(2) .step__num{ background:var(--teal-700); }
-.step:nth-child(3) .step__num{ background:var(--gold); }
-.step h3{ font-size:1.12rem; margin-block-end:.45rem; }
-.step p{ color:var(--muted); font-size:.94rem; }
+.review:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); }
 
-/* خط رابط بين الخطوات على الشاشات الكبيرة */
-@media (min-width:820px){
-  .step:not(:last-child)::after{
-    content:""; position:absolute;
-    inset-block-start:2.7rem; inset-inline-end:-1.4rem;
-    width:1.4rem; height:2px;
-    background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px);
-  }
+.review__mark{
+  font-family:var(--f-body); font-size:2.6rem; line-height:.55;
+  color:var(--gold-300);
 }
+.review__body{
+  color:var(--ink); font-size:.99rem; line-height:1.95;
+  flex:1;
+}
+.review__who{
+  display:flex; align-items:center; gap:.65rem;
+  margin-block-start:.7rem; padding-block-start:.9rem;
+  border-block-start:1px dashed var(--line);
+}
+.review__src{
+  display:grid; place-items:center; flex:none;
+  width:34px; height:34px; border-radius:50%;
+  background:var(--wa); color:#fff;
+}
+.review__src svg{ width:19px; height:19px; fill:currentColor; }
+.review__id{ display:flex; flex-direction:column; line-height:1.35; }
+.review__id b{ color:var(--navy); font-size:.9rem; font-weight:800; }
+.review__id i{ font-style:normal; font-size:.78rem; color:var(--muted); }
+
+.reviews__foot{
+  text-align:center; margin-block-start:1.8rem;
+  color:var(--muted); font-size:.94rem;
+}
+.reviews__foot a{ color:var(--teal-700); font-weight:800; border-block-end:2px solid var(--teal); }
 
 /* ---------- 15. CTA النهائي ---------- */
 .cta{
