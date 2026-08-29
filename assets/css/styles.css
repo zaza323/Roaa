@@ -426,7 +426,8 @@ b,strong{ font-weight:700; }
 /* رابط ثانوي أسفل زر البطاقة */
 .card__more{
   display:block; text-align:center;
-  margin-block-start:.75rem;
+  margin-block-start:.4rem;
+  padding-block:.65rem;
   font-size:.87rem; font-weight:700;
   color:var(--teal-700);
 }
